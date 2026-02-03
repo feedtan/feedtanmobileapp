@@ -91,7 +91,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                '₦45,200.00',
+                                'TZS 45,200.00',
                                 style: GoogleFonts.poppins(
                                   fontSize: 28,
                                   fontWeight: FontWeight.bold,
@@ -115,7 +115,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
                           keyboardType: TextInputType.number,
                           decoration: InputDecoration(
                             hintText: 'Enter amount',
-                            prefixText: '₦ ',
+                            prefixText: 'TZS ',
                             prefixIcon: const Icon(Icons.attach_money),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),

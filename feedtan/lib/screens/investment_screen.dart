@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../utils/constants.dart';
 import '../widgets/loading_widget.dart';
+import 'investments/investment_product_detail_screen.dart';
 
 class InvestmentScreen extends StatefulWidget {
   const InvestmentScreen({super.key});
@@ -118,7 +119,7 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        '₦50,250.00',
+                        'TZS 50,250.00',
                         style: GoogleFonts.poppins(
                           fontSize: 36,
                           fontWeight: FontWeight.bold,
@@ -129,7 +130,7 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildInvestmentInfo('Returns', '+₦2,250'),
+                          _buildInvestmentInfo('Returns', '+TZS 2,250'),
                           _buildInvestmentInfo('Growth', '+4.7%'),
                         ],
                       ),
@@ -143,7 +144,7 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            _buildInvestmentDetailInfo('Principal', '₦48,000'),
+                            _buildInvestmentDetailInfo('Principal', 'TZS 48,000'),
                             Container(
                               width: 1,
                               height: 30,
@@ -213,8 +214,8 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
               _buildInvestmentCard(
                 'Fixed Deposit',
                 'INV-2024-001',
-                '₦30,000.00',
-                '₦1,350.00',
+                'TZS 30,000.00',
+                'TZS 1,350.00',
                 '12 months',
                 '4.5% p.a.',
                 'Matures: 15th Dec 2024',
@@ -223,50 +224,236 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
               _buildInvestmentCard(
                 'Mutual Fund',
                 'INV-2024-002',
-                '₦20,250.00',
-                '₦900.00',
+                'TZS 20,250.00',
+                'TZS 900.00',
                 'Ongoing',
                 '4.4% p.a.',
                 'Next dividend: 1st Feb',
                 Icons.trending_up,
               ),
               const SizedBox(height: 20),
-              // Investment Products
+              // Investment Products - Improved View
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  'Investment Products',
-                  style: GoogleFonts.poppins(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Available Investment Products',
+                      style: GoogleFonts.poppins(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: Text(
+                        'View All',
+                        style: GoogleFonts.poppins(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 16),
-              _buildProductCard(
-                'Fixed Deposit',
-                'Secure investment with guaranteed returns',
-                'Min: ₦10,000',
-                '4.5% - 6.0% p.a.',
-                '6-24 months',
-                Icons.lock_clock,
-              ),
-              _buildProductCard(
-                'Mutual Fund',
-                'Diversified portfolio investment',
-                'Min: ₦5,000',
-                '4.0% - 5.5% p.a.',
-                'Flexible',
-                Icons.pie_chart,
-              ),
-              _buildProductCard(
-                'Savings Bond',
-                'Government-backed secure investment',
-                'Min: ₦20,000',
-                '5.0% - 6.5% p.a.',
-                '12-36 months',
-                Icons.savings,
+              // Improved Product Cards in Grid
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildEnhancedInvestmentProductCard(
+                            context,
+                            'Fixed Deposit',
+                            'Guaranteed returns',
+                            'TZS 10,000 - 5M',
+                            '4.5% - 6.0%',
+                            '6-24 months',
+                            Icons.lock_clock,
+                            AppColors.primary,
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => InvestmentProductDetailScreen(
+                                    title: 'Fixed Deposit',
+                                    description: 'A secure investment option with guaranteed returns. Your principal is protected, and you earn fixed interest rates over a predetermined period. Perfect for conservative investors seeking stability and predictable income.',
+                                    icon: Icons.lock_clock,
+                                    amountRange: 'TZS 10,000 - TZS 5,000,000',
+                                    rateRange: '4.5% - 6.0% p.a.',
+                                    tenure: '6-24 months',
+                                    minAmount: 'TZS 10,000',
+                                    maxAmount: 'TZS 5,000,000',
+                                    interestPayment: 'Quarterly',
+                                    riskLevel: 'Low',
+                                    eligibility: 'Active member, minimum age 18 years',
+                                    taxInfo: '10% tax on returns above TZS 100,000',
+                                    withdrawalPolicy: 'Early withdrawal with 2% penalty',
+                                    features: [
+                                      '100% principal guarantee',
+                                      'Fixed interest rate',
+                                      'Quarterly interest payments',
+                                      'No market risk',
+                                      'Early withdrawal with penalty',
+                                      'Auto-renewal option',
+                                      'Tax benefits available',
+                                      'Flexible tenure options',
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _buildEnhancedInvestmentProductCard(
+                            context,
+                            'Mutual Fund',
+                            'Diversified portfolio',
+                            'TZS 5,000+',
+                            '4.0% - 5.5%',
+                            'Flexible',
+                            Icons.pie_chart,
+                            AppColors.secondary,
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => InvestmentProductDetailScreen(
+                                    title: 'Mutual Fund',
+                                    description: 'A professionally managed diversified investment portfolio. Your funds are pooled with other investors and managed by expert fund managers. Ideal for those seeking growth with professional management and diversification.',
+                                    icon: Icons.pie_chart,
+                                    amountRange: 'TZS 5,000 - No limit',
+                                    rateRange: '4.0% - 5.5% p.a.',
+                                    tenure: 'Flexible',
+                                    minAmount: 'TZS 5,000',
+                                    maxAmount: 'No limit',
+                                    interestPayment: 'Monthly dividends',
+                                    riskLevel: 'Low-Medium',
+                                    eligibility: 'Active member, minimum age 18 years',
+                                    taxInfo: '10% tax on dividends',
+                                    withdrawalPolicy: 'Flexible withdrawal, 7 days notice',
+                                    features: [
+                                      'Professional fund management',
+                                      'Diversified investment portfolio',
+                                      'Monthly dividend payments',
+                                      'Low entry threshold',
+                                      'Liquidity options available',
+                                      'Regular performance reports',
+                                      'Risk management included',
+                                      'No lock-in period',
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildEnhancedInvestmentProductCard(
+                            context,
+                            'Savings Bond',
+                            'Government backed',
+                            'TZS 20,000 - 10M',
+                            '5.0% - 6.5%',
+                            '12-36 months',
+                            Icons.savings,
+                            AppColors.accent,
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => InvestmentProductDetailScreen(
+                                    title: 'Savings Bond',
+                                    description: 'A government-backed secure investment with higher interest rates. These bonds offer tax-free returns and are guaranteed by the government. Perfect for risk-averse investors seeking higher returns than fixed deposits.',
+                                    icon: Icons.savings,
+                                    amountRange: 'TZS 20,000 - TZS 10,000,000',
+                                    rateRange: '5.0% - 6.5% p.a.',
+                                    tenure: '12-36 months',
+                                    minAmount: 'TZS 20,000',
+                                    maxAmount: 'TZS 10,000,000',
+                                    interestPayment: 'Semi-annual',
+                                    riskLevel: 'Very Low',
+                                    eligibility: 'Active member, minimum age 18 years',
+                                    taxInfo: 'Tax-free returns',
+                                    withdrawalPolicy: 'Early redemption with 1% penalty',
+                                    features: [
+                                      'Government guarantee',
+                                      'Higher interest rates',
+                                      'Semi-annual interest',
+                                      'Tax-free returns',
+                                      'No market volatility',
+                                      'Fixed maturity date',
+                                      'Early redemption available',
+                                      'Secure investment',
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _buildEnhancedInvestmentProductCard(
+                            context,
+                            'Money Market',
+                            'High liquidity',
+                            'TZS 10,000+',
+                            '3.5% - 4.5%',
+                            'Daily',
+                            Icons.trending_up,
+                            AppColors.info,
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => InvestmentProductDetailScreen(
+                                    title: 'Money Market Fund',
+                                    description: 'A high-liquidity investment option with competitive returns. Perfect for investors who need easy access to their funds while earning interest. Daily interest accrual with no lock-in period makes it ideal for emergency funds.',
+                                    icon: Icons.trending_up,
+                                    amountRange: 'TZS 10,000 - No limit',
+                                    rateRange: '3.5% - 4.5% p.a.',
+                                    tenure: 'Daily (No lock-in)',
+                                    minAmount: 'TZS 10,000',
+                                    maxAmount: 'No limit',
+                                    interestPayment: 'Daily accrual, monthly payout',
+                                    riskLevel: 'Low',
+                                    eligibility: 'Active member, minimum age 18 years',
+                                    taxInfo: '10% tax on returns',
+                                    withdrawalPolicy: 'Instant withdrawal available',
+                                    features: [
+                                      'High liquidity',
+                                      'Daily interest accrual',
+                                      'No lock-in period',
+                                      'Easy withdrawal',
+                                      'Low risk investment',
+                                      'Competitive returns',
+                                      'Professional management',
+                                      'Flexible deposits',
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 20),
               // Detailed Investment Products
@@ -286,7 +473,7 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
                 'Fixed Deposit',
                 'Secure investment with guaranteed returns',
                 Icons.lock_clock,
-                '₦10,000 - ₦5,000,000',
+                'TZS 10,000 - TZS 5,000,000',
                 '4.5% - 6.0% p.a.',
                 '6-24 months',
                 [
@@ -303,7 +490,7 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
                 'Mutual Fund',
                 'Diversified portfolio managed by experts',
                 Icons.pie_chart,
-                '₦5,000 - No limit',
+                'TZS 5,000 - No limit',
                 '4.0% - 5.5% p.a.',
                 'Flexible',
                 [
@@ -320,7 +507,7 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
                 'Savings Bond',
                 'Government-backed secure investment',
                 Icons.savings,
-                '₦20,000 - ₦10,000,000',
+                'TZS 20,000 - TZS 10,000,000',
                 '5.0% - 6.5% p.a.',
                 '12-36 months',
                 [
@@ -337,7 +524,7 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
                 'Money Market Fund',
                 'High liquidity with competitive returns',
                 Icons.trending_up,
-                '₦10,000 - No limit',
+                'TZS 10,000 - No limit',
                 '3.5% - 4.5% p.a.',
                 'Daily',
                 [
@@ -458,7 +645,7 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
                         ],
                       ),
                       const SizedBox(height: 20),
-                      _buildInvestmentInfoRow('Minimum Investment', '₦5,000'),
+                      _buildInvestmentInfoRow('Minimum Investment', 'TZS 5,000'),
                       const Divider(height: 24),
                       _buildInvestmentInfoRow('Interest Payment', 'Quarterly'),
                       const Divider(height: 24),
@@ -737,133 +924,155 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
     );
   }
 
-  Widget _buildProductCard(
+  Widget _buildEnhancedInvestmentProductCard(
+    BuildContext context,
     String title,
-    String description,
-    String minAmount,
-    String rate,
-    String duration,
+    String subtitle,
+    String amountRange,
+    String rateRange,
+    String tenure,
     IconData icon,
+    Color color,
+    VoidCallback onTap,
   ) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.primary.withOpacity(0.2),
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              color.withOpacity(0.1),
+              color.withOpacity(0.05),
+            ],
           ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: color.withOpacity(0.3),
+            width: 1.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: color.withOpacity(0.1),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
-            child: Icon(icon, color: AppColors.primary, size: 32),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Text(
-                  title,
-                  style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: color.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(12),
                   ),
+                  child: Icon(icon, color: color, size: 28),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  description,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: color.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        minAmount,
-                        style: GoogleFonts.poppins(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
-                        ),
-                      ),
+                  child: Text(
+                    rateRange,
+                    style: GoogleFonts.poppins(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: color,
                     ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.secondary.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        rate,
-                        style: GoogleFonts.poppins(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.secondary,
-                        ),
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.accent.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        duration,
-                        style: GoogleFonts.poppins(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.accent,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ],
             ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.arrow_forward_ios, size: 18),
-            onPressed: () {},
-            color: AppColors.textSecondary,
-          ),
-        ],
+            const SizedBox(height: 16),
+            Text(
+              title,
+              style: GoogleFonts.poppins(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              style: GoogleFonts.poppins(
+                fontSize: 12,
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.7),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.attach_money, size: 16, color: color),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          amountRange,
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            color: color,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Icon(Icons.calendar_today, size: 14, color: AppColors.textSecondary),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          tenure,
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'View Details',
+                    style: GoogleFonts.poppins(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: color,
+                    ),
+                  ),
+                ),
+                Icon(Icons.arrow_forward, size: 16, color: color),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

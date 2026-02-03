@@ -74,19 +74,19 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  _buildSummaryItem('Total', '₦125,450', Colors.white),
+                  _buildSummaryItem('Total', 'TZS 125,450', Colors.white),
                   Container(
                     width: 1,
                     height: 40,
                     color: Colors.white.withOpacity(0.3),
                   ),
-                  _buildSummaryItem('This Month', '₦15,200', Colors.white),
+                  _buildSummaryItem('This Month', 'TZS 15,200', Colors.white),
                   Container(
                     width: 1,
                     height: 40,
                     color: Colors.white.withOpacity(0.3),
                   ),
-                  _buildSummaryItem('Today', '₦5,000', Colors.white),
+                  _buildSummaryItem('Today', 'TZS 5,000', Colors.white),
                 ],
               ),
             ),
@@ -98,7 +98,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                   _buildTransactionGroup('Today', [
                     _buildTransactionItem(
                       'Deposit to Savings',
-                      '₦5,000',
+                      'TZS 5,000',
                       '10:30 AM',
                       Icons.arrow_downward,
                       AppColors.success,
@@ -106,7 +106,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     ),
                     _buildTransactionItem(
                       'Loan Payment',
-                      '₦2,500',
+                      'TZS 2,500',
                       '2:15 PM',
                       Icons.arrow_upward,
                       AppColors.accent,
@@ -116,7 +116,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                   _buildTransactionGroup('Yesterday', [
                     _buildTransactionItem(
                       'Interest Payment',
-                      '₦450',
+                      'TZS 450',
                       '9:00 AM',
                       Icons.arrow_downward,
                       AppColors.success,
@@ -124,7 +124,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     ),
                     _buildTransactionItem(
                       'Investment Returns',
-                      '₦900',
+                      'TZS 900',
                       '3:45 PM',
                       Icons.trending_up,
                       AppColors.info,
@@ -132,7 +132,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     ),
                     _buildTransactionItem(
                       'SWF Contribution',
-                      '₦1,000',
+                      'TZS 1,000',
                       '5:20 PM',
                       Icons.favorite,
                       Colors.red,
@@ -142,7 +142,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                   _buildTransactionGroup('This Week', [
                     _buildTransactionItem(
                       'Withdrawal',
-                      '₦2,000',
+                      'TZS 2,000',
                       'Jan 10, 11:30 AM',
                       Icons.arrow_upward,
                       AppColors.error,
@@ -150,7 +150,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     ),
                     _buildTransactionItem(
                       'New Investment',
-                      '₦10,000',
+                      'TZS 10,000',
                       'Jan 9, 2:00 PM',
                       Icons.trending_up,
                       AppColors.primary,
@@ -158,7 +158,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     ),
                     _buildTransactionItem(
                       'Loan Disbursement',
-                      '₦20,000',
+                      'TZS 20,000',
                       'Jan 8, 10:15 AM',
                       Icons.arrow_downward,
                       AppColors.accent,

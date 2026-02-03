@@ -120,7 +120,7 @@ class _SavingsScreenState extends State<SavingsScreen> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        '₦45,200.00',
+                        'TZS 45,200.00',
                         style: GoogleFonts.poppins(
                           fontSize: 36,
                           fontWeight: FontWeight.bold,
@@ -131,8 +131,8 @@ class _SavingsScreenState extends State<SavingsScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildSavingsInfo('This Month', '₦5,200'),
-                          _buildSavingsInfo('Interest', '₦450'),
+                          _buildSavingsInfo('This Month', 'TZS 5,200'),
+                          _buildSavingsInfo('Interest', 'TZS 450'),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -227,16 +227,16 @@ class _SavingsScreenState extends State<SavingsScreen> {
               _buildSavingsAccountCard(
                 'Regular Savings',
                 'SAV-001',
-                '₦25,200.00',
+                'TZS 25,200.00',
                 '2.5% p.a.',
                 Icons.account_balance_wallet,
                 'Opened: Jan 15, 2023',
-                'Minimum balance: ₦1,000',
+                'Minimum balance: TZS 1,000',
               ),
               _buildSavingsAccountCard(
                 'Fixed Deposit',
                 'FD-002',
-                '₦20,000.00',
+                'TZS 20,000.00',
                 '5.0% p.a.',
                 Icons.lock,
                 'Maturity: Dec 15, 2024',
@@ -261,7 +261,7 @@ class _SavingsScreenState extends State<SavingsScreen> {
                 'Perfect for everyday savings with easy access',
                 Icons.account_balance_wallet,
                 [
-                  'Minimum opening balance: ₦1,000',
+                  'Minimum opening balance: TZS 1,000',
                   'Interest rate: 2.5% per annum',
                   'Monthly interest payment',
                   'Unlimited deposits and withdrawals',
@@ -276,7 +276,7 @@ class _SavingsScreenState extends State<SavingsScreen> {
                 'Higher returns with fixed tenure investment',
                 Icons.lock,
                 [
-                  'Minimum deposit: ₦10,000',
+                  'Minimum deposit: TZS 10,000',
                   'Interest rate: 4.5% - 6.0% p.a.',
                   'Tenure: 6, 12, 18, 24 months',
                   'Quarterly interest payment',
@@ -291,7 +291,7 @@ class _SavingsScreenState extends State<SavingsScreen> {
                 'Save towards specific goals with discipline',
                 Icons.track_changes,
                 [
-                  'Minimum monthly deposit: ₦500',
+                  'Minimum monthly deposit: TZS 500',
                   'Interest rate: 3.0% per annum',
                   'Fixed monthly contribution',
                   'Lock period: 6-24 months',
@@ -306,7 +306,7 @@ class _SavingsScreenState extends State<SavingsScreen> {
                 'Special account for young members (18-30 years)',
                 Icons.school,
                 [
-                  'Minimum opening: ₦500',
+                  'Minimum opening: TZS 500',
                   'Interest rate: 3.5% per annum',
                   'No monthly charges',
                   'Free educational resources',
@@ -346,19 +346,19 @@ class _SavingsScreenState extends State<SavingsScreen> {
               ),
               _buildTransactionItem(
                 'Deposit',
-                '₦5,000',
+                'TZS 5,000',
                 'Today, 10:30 AM',
                 true,
               ),
               _buildTransactionItem(
                 'Interest Payment',
-                '₦450',
+                'TZS 450',
                 'Yesterday, 2:15 PM',
                 true,
               ),
               _buildTransactionItem(
                 'Withdrawal',
-                '₦2,000',
+                'TZS 2,000',
                 '2 days ago',
                 false,
               ),
@@ -410,11 +410,11 @@ class _SavingsScreenState extends State<SavingsScreen> {
                         ],
                       ),
                       const SizedBox(height: 20),
-                      _buildInfoRow('Minimum Balance', '₦1,000'),
+                      _buildInfoRow('Minimum Balance', 'TZS 1,000'),
                       const Divider(height: 24),
                       _buildInfoRow('Interest Payment', 'Monthly'),
                       const Divider(height: 24),
-                      _buildInfoRow('Withdrawal Limit', '₦50,000 per day'),
+                      _buildInfoRow('Withdrawal Limit', 'TZS 50,000 per day'),
                       const Divider(height: 24),
                       _buildInfoRow('Transaction Fee', 'Free'),
                       const Divider(height: 24),

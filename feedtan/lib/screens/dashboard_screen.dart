@@ -212,7 +212,7 @@ class _HomeTabState extends State<HomeTab> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '₦125,450.00',
+                          'TZS 125,450.00',
                           style: GoogleFonts.poppins(
                             fontSize: 32,
                             fontWeight: FontWeight.bold,
@@ -275,13 +275,13 @@ class _HomeTabState extends State<HomeTab> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
-                              _buildBalanceInfo('Available', '₦95,450'),
+                              _buildBalanceInfo('Available', 'TZS 95,450'),
                               Container(
                                 width: 1,
                                 height: 30,
                                 color: Colors.white.withOpacity(0.3),
                               ),
-                              _buildBalanceInfo('On Hold', '₦30,000'),
+                              _buildBalanceInfo('On Hold', 'TZS 30,000'),
                             ],
                           ),
                         ),
@@ -289,13 +289,13 @@ class _HomeTabState extends State<HomeTab> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            _buildBalanceInfo('Savings', '₦45,200'),
+                            _buildBalanceInfo('Savings', 'TZS 45,200'),
                             Container(
                               width: 1,
                               height: 30,
                               color: Colors.white.withOpacity(0.3),
                             ),
-                            _buildBalanceInfo('Investments', '₦50,250'),
+                            _buildBalanceInfo('Investments', 'TZS 50,250'),
                           ],
                         ),
                       ],
@@ -311,7 +311,7 @@ class _HomeTabState extends State<HomeTab> {
                       Expanded(
                         child: _buildStatCard(
                           'Savings',
-                          '₦45,200',
+                          'TZS 45,200',
                           Icons.savings,
                           Colors.green,
                         ),
@@ -320,7 +320,7 @@ class _HomeTabState extends State<HomeTab> {
                       Expanded(
                         child: _buildStatCard(
                           'Loans',
-                          '₦30,000',
+                          'TZS 30,000',
                           Icons.credit_card,
                           Colors.orange,
                         ),
@@ -329,7 +329,7 @@ class _HomeTabState extends State<HomeTab> {
                       Expanded(
                         child: _buildStatCard(
                           'Investment',
-                          '₦50,250',
+                          'TZS 50,250',
                           Icons.trending_up,
                           Colors.blue,
                         ),
@@ -381,7 +381,7 @@ class _HomeTabState extends State<HomeTab> {
                               'Manage your savings accounts',
                               Icons.account_balance_wallet,
                               AppColors.secondary,
-                              '₦45,200',
+                              'TZS 45,200',
                               () {
                                 Navigator.push(
                                   context,
@@ -400,7 +400,7 @@ class _HomeTabState extends State<HomeTab> {
                               'Apply and manage loans',
                               Icons.credit_card,
                               AppColors.accent,
-                              '₦30,000',
+                              'TZS 30,000',
                               () {
                                 Navigator.push(
                                   context,
@@ -424,7 +424,7 @@ class _HomeTabState extends State<HomeTab> {
                               'Benefits and contributions',
                               Icons.favorite,
                               AppColors.primary,
-                              '₦12,500',
+                              'TZS 12,500',
                               () {
                                 Navigator.push(
                                   context,
@@ -443,7 +443,7 @@ class _HomeTabState extends State<HomeTab> {
                               'Grow your wealth',
                               Icons.trending_up,
                               AppColors.primary,
-                              '₦50,250',
+                              'TZS 50,250',
                               () {
                                 Navigator.push(
                                   context,
@@ -490,21 +490,21 @@ class _HomeTabState extends State<HomeTab> {
                 const SizedBox(height: 12),
                 _buildActivityItem(
                   'Deposit to Savings',
-                  '₦5,000',
+                  'TZS 5,000',
                   'Today, 10:30 AM',
                   Icons.arrow_downward,
                   AppColors.success,
                 ),
                 _buildActivityItem(
                   'Loan Payment',
-                  '₦2,500',
+                  'TZS 2,500',
                   'Yesterday, 2:15 PM',
                   Icons.arrow_upward,
                   AppColors.accent,
                 ),
                 _buildActivityItem(
                   'Investment Returns',
-                  '₦450',
+                  'TZS 450',
                   '2 days ago',
                   Icons.trending_up,
                   AppColors.info,

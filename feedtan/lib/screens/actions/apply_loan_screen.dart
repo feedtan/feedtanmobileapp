@@ -82,11 +82,11 @@ class _ApplyLoanScreenState extends State<ApplyLoanScreen> {
                           ),
                         ),
                         const SizedBox(height: 12),
-                        _buildLoanTypeOption('Quick Loan', 'Up to ₦50,000', '12% p.a.'),
+                        _buildLoanTypeOption('Quick Loan', 'Up to TZS 50,000', '12% p.a.'),
                         const SizedBox(height: 8),
-                        _buildLoanTypeOption('Business Loan', 'Up to ₦500,000', '8.5% p.a.'),
+                        _buildLoanTypeOption('Business Loan', 'Up to TZS 500,000', '8.5% p.a.'),
                         const SizedBox(height: 8),
-                        _buildLoanTypeOption('Emergency Loan', 'Up to ₦25,000', '15% p.a.'),
+                        _buildLoanTypeOption('Emergency Loan', 'Up to TZS 25,000', '15% p.a.'),
                         const SizedBox(height: 24),
                         // Amount
                         Text(
@@ -102,7 +102,7 @@ class _ApplyLoanScreenState extends State<ApplyLoanScreen> {
                           keyboardType: TextInputType.number,
                           decoration: InputDecoration(
                             hintText: 'Enter loan amount',
-                            prefixText: '₦ ',
+                            prefixText: 'TZS ',
                             prefixIcon: const Icon(Icons.attach_money),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),

@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../utils/constants.dart';
 import '../widgets/loading_widget.dart';
 import 'actions/apply_loan_screen.dart';
+import 'loans/loan_product_detail_screen.dart';
 
 class LoansScreen extends StatefulWidget {
   const LoansScreen({super.key});
@@ -119,7 +120,7 @@ class _LoansScreenState extends State<LoansScreen> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        '₦30,000.00',
+                        'TZS 30,000.00',
                         style: GoogleFonts.poppins(
                           fontSize: 36,
                           fontWeight: FontWeight.bold,
@@ -130,8 +131,8 @@ class _LoansScreenState extends State<LoansScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildLoanInfo('Total Borrowed', '₦50,000'),
-                          _buildLoanInfo('Repaid', '₦20,000'),
+                          _buildLoanInfo('Total Borrowed', 'TZS 50,000'),
+                          _buildLoanInfo('Repaid', 'TZS 20,000'),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -144,7 +145,7 @@ class _LoansScreenState extends State<LoansScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            _buildLoanDetailInfo('Remaining', '₦30,000'),
+                            _buildLoanDetailInfo('Remaining', 'TZS 30,000'),
                             Container(
                               width: 1,
                               height: 30,
@@ -221,8 +222,8 @@ class _LoansScreenState extends State<LoansScreen> {
               _buildLoanCard(
                 'Business Loan',
                 'LOAN-2024-001',
-                '₦20,000.00',
-                '₦5,000.00',
+                'TZS 20,000.00',
+                'TZS 5,000.00',
                 '12 months',
                 '8.5%',
                 'Next payment: 15th Jan',
@@ -231,47 +232,220 @@ class _LoansScreenState extends State<LoansScreen> {
               _buildLoanCard(
                 'Personal Loan',
                 'LOAN-2024-002',
-                '₦10,000.00',
-                '₦2,500.00',
+                'TZS 10,000.00',
+                'TZS 2,500.00',
                 '6 months',
                 '10.0%',
                 'Next payment: 20th Jan',
                 Icons.person,
               ),
               const SizedBox(height: 20),
-              // Loan Products
+              // Loan Products - Improved View
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  'Available Loan Products',
-                  style: GoogleFonts.poppins(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Available Loan Products',
+                      style: GoogleFonts.poppins(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: Text(
+                        'View All',
+                        style: GoogleFonts.poppins(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 16),
-              _buildLoanProductCard(
-                'Quick Loan',
-                'Fast approval, flexible terms',
-                'Up to ₦50,000',
-                '12% p.a.',
-                Icons.flash_on,
-              ),
-              _buildLoanProductCard(
-                'Business Loan',
-                'Grow your business',
-                'Up to ₦500,000',
-                '8.5% p.a.',
-                Icons.business_center,
-              ),
-              _buildLoanProductCard(
-                'Emergency Loan',
-                'For urgent needs',
-                'Up to ₦25,000',
-                '15% p.a.',
-                Icons.emergency,
+              // Improved Product Cards in Grid
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildEnhancedLoanProductCard(
+                            context,
+                            'Quick Loan',
+                            'Fast approval',
+                            'Up to TZS 50,000',
+                            '12% p.a.',
+                            '24-48 hrs',
+                            Icons.flash_on,
+                            AppColors.primary,
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => LoanProductDetailScreen(
+                                    title: 'Quick Loan',
+                                    description: 'Get fast approval for your immediate financial needs. Perfect for quick cash requirements with flexible repayment options.',
+                                    icon: Icons.flash_on,
+                                    maxAmount: 'Up to TZS 50,000',
+                                    rate: '12% p.a.',
+                                    processingTime: '24-48 hours',
+                                    minAmount: 'TZS 5,000',
+                                    repaymentPeriod: '3-12 months',
+                                    eligibility: 'Active member for 3+ months, good repayment history',
+                                    documentsRequired: 'ID, Proof of income, Bank statement',
+                                    features: [
+                                      'No collateral required',
+                                      'Quick approval process',
+                                      'Flexible repayment: 3-12 months',
+                                      'Minimum amount: TZS 5,000',
+                                      'Maximum amount: TZS 50,000',
+                                      'Processing fee: 2% of loan amount',
+                                      'Early repayment discount available',
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _buildEnhancedLoanProductCard(
+                            context,
+                            'Business Loan',
+                            'Grow business',
+                            'Up to TZS 500,000',
+                            '8.5% p.a.',
+                            '5-7 days',
+                            Icons.business_center,
+                            AppColors.secondary,
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => LoanProductDetailScreen(
+                                    title: 'Business Loan',
+                                    description: 'Comprehensive financing solution for your business growth. Ideal for expansion, equipment purchase, and working capital needs.',
+                                    icon: Icons.business_center,
+                                    maxAmount: 'Up to TZS 500,000',
+                                    rate: '8.5% p.a.',
+                                    processingTime: '5-7 business days',
+                                    minAmount: 'TZS 50,000',
+                                    repaymentPeriod: '6-24 months',
+                                    eligibility: 'Registered business, 6+ months operation, business plan',
+                                    documentsRequired: 'Business registration, Financial statements, Business plan',
+                                    features: [
+                                      'For registered businesses',
+                                      'Collateral may be required',
+                                      'Repayment: 6-24 months',
+                                      'Minimum amount: TZS 50,000',
+                                      'Business plan required',
+                                      'Low interest rates',
+                                      'Flexible payment schedule',
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildEnhancedLoanProductCard(
+                            context,
+                            'Emergency Loan',
+                            'Urgent needs',
+                            'Up to TZS 25,000',
+                            '15% p.a.',
+                            '24 hours',
+                            Icons.emergency,
+                            AppColors.accent,
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => LoanProductDetailScreen(
+                                    title: 'Emergency Loan',
+                                    description: 'Immediate financial assistance for urgent situations. Fastest approval and disbursement for medical emergencies, family crises, and urgent needs.',
+                                    icon: Icons.emergency,
+                                    maxAmount: 'Up to TZS 25,000',
+                                    rate: '15% p.a.',
+                                    processingTime: '24 hours',
+                                    minAmount: 'TZS 5,000',
+                                    repaymentPeriod: '1-6 months',
+                                    eligibility: 'Active member, emergency situation verification',
+                                    documentsRequired: 'ID, Emergency proof, Medical reports (if applicable)',
+                                    features: [
+                                      'Fastest approval time',
+                                      'No collateral needed',
+                                      'Repayment: 1-6 months',
+                                      'Minimum amount: TZS 5,000',
+                                      'Medical emergencies eligible',
+                                      'Family emergencies covered',
+                                      'Same-day disbursement possible',
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _buildEnhancedLoanProductCard(
+                            context,
+                            'Agricultural Loan',
+                            'Farming support',
+                            'Up to TZS 200,000',
+                            '7.5% p.a.',
+                            '7-10 days',
+                            Icons.agriculture,
+                            AppColors.info,
+                            () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => LoanProductDetailScreen(
+                                    title: 'Agricultural Loan',
+                                    description: 'Specialized financing for farmers and agribusiness. Support for crop production, livestock, equipment, and agricultural development.',
+                                    icon: Icons.agriculture,
+                                    maxAmount: 'Up to TZS 200,000',
+                                    rate: '7.5% p.a.',
+                                    processingTime: '7-10 business days',
+                                    minAmount: 'TZS 20,000',
+                                    repaymentPeriod: '6-18 months',
+                                    eligibility: 'Farmer or agribusiness owner, land ownership/lease',
+                                    documentsRequired: 'ID, Land documents, Farming plan, Market analysis',
+                                    features: [
+                                      'For farmers and agribusiness',
+                                      'Seasonal repayment options',
+                                      'Repayment: 6-18 months',
+                                      'Minimum amount: TZS 20,000',
+                                      'Equipment financing available',
+                                      'Crop insurance support',
+                                      'Agricultural training included',
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 20),
               // Detailed Loan Products
@@ -291,15 +465,15 @@ class _LoansScreenState extends State<LoansScreen> {
                 'Quick Loan',
                 'Fast approval for immediate financial needs',
                 Icons.flash_on,
-                'Up to ₦50,000',
+                'Up to TZS 50,000',
                 '12% p.a.',
                 '24-48 hours',
                 [
                   'No collateral required',
                   'Quick approval process',
                   'Flexible repayment: 3-12 months',
-                  'Minimum amount: ₦5,000',
-                  'Maximum amount: ₦50,000',
+                  'Minimum amount: TZS 5,000',
+                  'Maximum amount: TZS 50,000',
                   'Processing fee: 2% of loan amount',
                   'Early repayment discount available',
                 ],
@@ -308,14 +482,14 @@ class _LoansScreenState extends State<LoansScreen> {
                 'Business Loan',
                 'Grow your business with flexible financing',
                 Icons.business_center,
-                'Up to ₦500,000',
+                'Up to TZS 500,000',
                 '8.5% p.a.',
                 '5-7 business days',
                 [
                   'For registered businesses',
                   'Collateral may be required',
                   'Repayment: 6-24 months',
-                  'Minimum amount: ₦50,000',
+                  'Minimum amount: TZS 50,000',
                   'Business plan required',
                   'Low interest rates',
                   'Flexible payment schedule',
@@ -325,14 +499,14 @@ class _LoansScreenState extends State<LoansScreen> {
                 'Emergency Loan',
                 'Immediate funds for urgent situations',
                 Icons.emergency,
-                'Up to ₦25,000',
+                'Up to TZS 25,000',
                 '15% p.a.',
                 '24 hours',
                 [
                   'Fastest approval time',
                   'No collateral needed',
                   'Repayment: 1-6 months',
-                  'Minimum amount: ₦5,000',
+                  'Minimum amount: TZS 5,000',
                   'Medical emergencies eligible',
                   'Family emergencies covered',
                   'Same-day disbursement possible',
@@ -342,14 +516,14 @@ class _LoansScreenState extends State<LoansScreen> {
                 'Agricultural Loan',
                 'Support for farming and agriculture',
                 Icons.agriculture,
-                'Up to ₦200,000',
+                'Up to TZS 200,000',
                 '7.5% p.a.',
                 '7-10 business days',
                 [
                   'For farmers and agribusiness',
                   'Seasonal repayment options',
                   'Repayment: 6-18 months',
-                  'Minimum amount: ₦20,000',
+                  'Minimum amount: TZS 20,000',
                   'Equipment financing available',
                   'Crop insurance support',
                   'Agricultural training included',
@@ -694,103 +868,153 @@ class _LoansScreenState extends State<LoansScreen> {
     );
   }
 
-  Widget _buildLoanProductCard(
+  Widget _buildEnhancedLoanProductCard(
+    BuildContext context,
     String title,
-    String description,
+    String subtitle,
     String amount,
     String rate,
+    String processingTime,
     IconData icon,
+    Color color,
+    VoidCallback onTap,
   ) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.primary.withOpacity(0.2),
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              color.withOpacity(0.1),
+              color.withOpacity(0.05),
+            ],
           ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: color.withOpacity(0.3),
+            width: 1.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: color.withOpacity(0.1),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
-            child: Icon(icon, color: AppColors.primary, size: 32),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Text(
-                  title,
-                  style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: color.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(12),
                   ),
+                  child: Icon(icon, color: color, size: 28),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  description,
-                  style: GoogleFonts.poppins(
-                    fontSize: 12,
-                    color: AppColors.textSecondary,
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: color.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Text(
-                      amount,
-                      style: GoogleFonts.poppins(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
-                      ),
+                  child: Text(
+                    rate,
+                    style: GoogleFonts.poppins(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: color,
                     ),
-                    const SizedBox(width: 16),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        rate,
-                        style: GoogleFonts.poppins(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ],
             ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.arrow_forward_ios, size: 18),
-            onPressed: () {},
-            color: AppColors.textSecondary,
-          ),
-        ],
+            const SizedBox(height: 16),
+            Text(
+              title,
+              style: GoogleFonts.poppins(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              style: GoogleFonts.poppins(
+                fontSize: 12,
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.7),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.attach_money, size: 16, color: color),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          amount,
+                          style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: color,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Icon(Icons.access_time, size: 14, color: AppColors.textSecondary),
+                      const SizedBox(width: 4),
+                      Text(
+                        processingTime,
+                        style: GoogleFonts.poppins(
+                          fontSize: 11,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'View Details',
+                    style: GoogleFonts.poppins(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: color,
+                    ),
+                  ),
+                ),
+                Icon(Icons.arrow_forward, size: 16, color: color),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -114,7 +114,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   _buildListTile(
                     'Currency',
-                    'Nigerian Naira (₦)',
+                    'Tanzanian Shilling (TZS)',
                     Icons.attach_money,
                     () {},
                   ),

@@ -96,7 +96,7 @@ class _DepositScreenState extends State<DepositScreen> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                '₦45,200.00',
+                                'TZS 45,200.00',
                                 style: GoogleFonts.poppins(
                                   fontSize: 28,
                                   fontWeight: FontWeight.bold,
@@ -122,7 +122,7 @@ class _DepositScreenState extends State<DepositScreen> {
                           keyboardType: TextInputType.number,
                           decoration: InputDecoration(
                             hintText: 'Enter amount',
-                            prefixText: '₦ ',
+                            prefixText: 'TZS ',
                             prefixIcon: const Icon(Icons.attach_money),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),

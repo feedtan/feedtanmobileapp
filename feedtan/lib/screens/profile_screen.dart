@@ -145,7 +145,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Expanded(
                       child: _buildQuickStatCard(
                         'Total Balance',
-                        '₦125,450',
+                        'TZS 125,450',
                         Icons.account_balance_wallet,
                         AppColors.primary,
                       ),

@@ -125,7 +125,7 @@ class AccountDetailsScreen extends StatelessWidget {
                 [
                   _buildDetailRow('Occupation', 'Business Owner', Icons.work),
                   _buildDetailRow('Employer', 'Self Employed', Icons.business),
-                  _buildDetailRow('Monthly Income', '₦150,000 - ₦300,000', Icons.attach_money),
+                  _buildDetailRow('Monthly Income', 'TZS 150,000 - TZS 300,000', Icons.attach_money),
                   _buildDetailRow('Employment Status', 'Self Employed', Icons.work_outline),
                 ],
               ),
